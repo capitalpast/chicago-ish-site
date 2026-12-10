@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>Chicago-ish</title>
-<meta name="claude:search" content="Landing page for Chicago-ish, a free plugin and skill for Claude that turns links, PDFs, photos and copied text into Chicago-style citations (notes-bibliography and author-date, 18th edition). Visitors switch between source types to see the generated note, short note, bibliography entry and author-date forms, copy the install commands, and find support links. White and maroon book-page look with serif citation samples, in English, Spanish and German.">
+<meta name="claude:search" content="Landing page for Chicago-ish, a free plugin and skill for Claude that turns links, PDFs, photos and copied text into Chicago-style citations (notes-bibliography and author-date, 18th edition), available in the official Claude plugin directory. Visitors switch between source types to see the generated note, short note, bibliography entry and author-date forms, copy the install commands, download the rulebook as PDF, and find support links. White and maroon book-page look with serif citation samples, in English, Spanish and German.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Chicago-ish: free Claude plugin for Chicago-style citations (CMOS 18th ed.), notes-bibliography and author-date.">
+<meta name="description" content="Chicago-ish: free Claude plugin for Chicago-style citations (notes-bibliography and author-date, following the 18th edition), in the official Claude plugin directory. Independent project.">
 <meta property="og:title" content="Chicago-ish: Chicago-style citations for Claude">
-<meta property="og:description" content="Paste a link, PDF, photo or copied text. Get note, short note, bibliography and author-date forms following the 18th edition. Free and MIT-licensed.">
+<meta property="og:description" content="Paste a link, PDF, photo or copied text. Get note, short note, bibliography and author-date forms following the 18th edition. Free, MIT-licensed, in the official Claude plugin directory.">
 <meta property="og:image" content="promo/og-1200x630-en.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="artifact-thumbnail" href="promo/og-1200x630-en.png">
@@ -117,6 +117,10 @@ pre{background:var(--tint);border:1px solid var(--line);border-radius:10px;paddi
 .sup span{font-size:14px;color:#F1ECD8}
 footer{font-size:14px;color:var(--soft);border-top:1px solid var(--rule)}
 footer .grid2 p{margin-bottom:8px}
+.badge{display:inline-flex;align-items:center;gap:8px;font:700 14px Archivo,sans-serif;color:var(--m);border:1.5px solid var(--m);border-radius:999px;padding:6px 14px;margin:0 0 18px}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--m)}
+.indep{font-size:14px;color:var(--soft);max-width:52em;margin:0}
+.dl{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font:600 14px Archivo,sans-serif;padding:10px 16px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1}
 .forms.swap{animation:fade .35s ease}
@@ -130,9 +134,10 @@ footer .grid2 p{margin-bottom:8px}
 <nav><div class="wrap">
   <a class="brand" href="#top"><img class="logo lt" src="logo.png" alt=""><img class="logo dk" src="logo-dark.png" alt=""><span>Chicago-ish</span></a>
   <div class="links">
-    <a href="#new"><span lang="en">New in 1.2</span><span lang="de">Neu in 1.2</span><span lang="es">Novedades 1.2</span></a>
+    <a href="#new"><span lang="en">New in 1.3</span><span lang="de">Neu in 1.3</span><span lang="es">Novedades 1.3</span></a>
     <a href="#covers"><span lang="en">Sources</span><span lang="de">Quellen</span><span lang="es">Fuentes</span></a>
-    <a href="#install">Install</a>
+    <a href="#install"><span lang="en">Install</span><span lang="de">Installieren</span><span lang="es">Instalar</span></a>
+    <a href="#rulebook"><span lang="en">Rulebook</span><span lang="de">Regelwerk</span><span lang="es">Reglas</span></a>
     <a href="#support"><span lang="en">Support</span><span lang="de">Unterstützen</span><span lang="es">Apoyar</span></a>
     <a href="https://github.com/capitalpast/chicago-ish">GitHub</a>
   </div>
@@ -140,15 +145,17 @@ footer .grid2 p{margin-bottom:8px}
 </div></nav>
 
 <header class="band hero" id="top"><div class="wrap">
+  <p class="badge"><span lang="en">Now in the official Claude plugin directory</span><span lang="de">Jetzt im offiziellen Claude-Plugin-Verzeichnis</span><span lang="es">Ya en el directorio oficial de plugins de Claude</span></p>
   <h1><span lang="en">Chicago citations, straight from your sources.</span><span lang="de">Chicago-Zitate direkt aus deinen Quellen.</span><span lang="es">Citas Chicago, directamente desde tus fuentes.</span></h1>
   <p class="lede" lang="en">Chicago-ish is a free skill for Claude. Paste a <b>link, PDF, photo or copied text</b> and get the full set: note, short note and bibliography entry, plus author-date citation and reference list entry, following the <b>18th edition</b> of <i>The Chicago Manual of Style</i>.</p>
   <p class="lede" lang="de">Chicago-ish ist ein kostenloser Skill für Claude. Füge einen <b>Link, ein PDF, ein Foto oder kopierten Text</b> ein und erhalte alles auf einmal: Fußnote, Kurzbeleg und Bibliografieeintrag, dazu Autor-Jahr-Beleg und Literaturverzeichniseintrag, nach der <b>18. Auflage</b> des <i>Chicago Manual of Style</i>.</p><p class="lede" lang="es">Chicago-ish es un skill gratuito para Claude. Pega un <b>enlace, un PDF, una foto o un texto copiado</b> y obtén el conjunto completo: nota, nota abreviada y entrada de bibliografía, además de la cita autor-fecha y la entrada de la lista de referencias, según la <b>18.ª edición</b> de <i>The Chicago Manual of Style</i>.</p>
   <div class="cta">
-    <div class="cmd"><code>/plugin marketplace add capitalpast/chicago-ish</code><button class="btn s" data-copy="/plugin marketplace add capitalpast/chicago-ish">Copy</button></div>
+    <div class="cmd"><code>/plugin install chicago-ish@claude-plugins-official</code><button class="btn s" data-copy="/plugin install chicago-ish@claude-plugins-official">Copy</button></div>
     <a class="btn p" href="#install"><span lang="en">How to install</span><span lang="de">So installierst du es</span><span lang="es">Cómo instalarlo</span></a>
     <a class="btn g" href="https://github.com/capitalpast/chicago-ish">GitHub</a>
   </div>
-  <p class="meta"><span lang="en">v1.2.1 · Free · MIT license · Claude Code, claude.ai and the desktop app</span><span lang="de">v1.2.1 · Kostenlos · MIT-Lizenz · Claude Code, claude.ai und Desktop-App</span><span lang="es">v1.2.1 · Gratis · Licencia MIT · Claude Code, claude.ai y la app de escritorio</span></p>
+  <p class="meta"><span lang="en">v1.3.4 · Free · MIT license · Claude Code, Cowork and the Claude apps</span><span lang="de">v1.3.4 · Kostenlos · MIT-Lizenz · Claude Code, Cowork und die Claude-Apps</span><span lang="es">v1.3.4 · Gratis · Licencia MIT · Claude Code, Cowork y las apps de Claude</span></p>
+  <p class="indep" lang="en">Independent project, not affiliated with or endorsed by the University of Chicago Press. The rules are described in our own words; every example on this page is invented.</p><p class="indep" lang="de">Unabhängiges Projekt, nicht verbunden mit der University of Chicago Press und nicht von ihr unterstützt. Die Regeln sind in eigenen Worten beschrieben; alle Beispiele auf dieser Seite sind erfunden.</p><p class="indep" lang="es">Proyecto independiente, sin vínculo ni respaldo de la University of Chicago Press. Las reglas se describen con nuestras propias palabras; todos los ejemplos de esta página son inventados.</p>
 
   <div class="spec" style="margin-top:28px">
     <div class="tabs" role="tablist" id="tabs"></div>
@@ -164,13 +171,13 @@ footer .grid2 p{margin-bottom:8px}
 </div></header>
 
 <section class="band mb new" id="new"><div class="wrap">
-  <h2><span lang="en">New in version 1.2</span><span lang="de">Neu in Version 1.2</span><span lang="es">Novedades de la versión 1.2</span></h2>
-  <p class="meta" style="margin-bottom:28px"><span lang="en">Four source types people kept asking about, checked against the printed 18th edition.</span><span lang="de">Vier Quellentypen, nach denen oft gefragt wurde, geprüft an der gedruckten 18. Auflage.</span><span lang="es">Cuatro tipos de fuente muy solicitados, comprobados con la 18.ª edición impresa.</span></p>
+  <h2><span lang="en">New in version 1.3</span><span lang="de">Neu in Version 1.3</span><span lang="es">Novedades de la versión 1.3</span></h2>
+  <p class="meta" style="margin-bottom:28px"><span lang="en">Reviewed and listed in the official Claude plugin directory, with everything from 1.2 on board.</span><span lang="de">Geprüft und gelistet im offiziellen Claude-Plugin-Verzeichnis, mit allem aus 1.2 an Bord.</span><span lang="es">Revisado e incluido en el directorio oficial de plugins de Claude, con todo lo de la 1.2 a bordo.</span></p>
   <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(15em,1fr))">
-    <div><h3><span lang="en">Artworks and photographs</span><span lang="de">Kunstwerke und Fotografien</span><span lang="es">Obras de arte y fotografías</span></h3><p lang="en">Titles in italics, photographs included; catalog descriptions stay roman. Medium, dimensions, museum and object number.</p><p lang="de">Titel kursiv, auch bei Fotografien; Katalogbeschreibungen bleiben recte. Technik, Maße, Museum und Objektnummer.</p><p lang="es">Títulos en cursiva, también en fotografías; las descripciones de catálogo van en redonda. Técnica, dimensiones, museo y número de objeto.</p><div class="ex">§8.200, §14.133</div></div>
-    <div><h3><span lang="en">Software and GitHub repos</span><span lang="de">Software und GitHub-Repos</span><span lang="es">Software y repositorios de GitHub</span></h3><p lang="en">Version, release date and platform, listed under the developer. Reads CITATION.cff and prefers a DOI when there is one.</p><p lang="de">Version, Veröffentlichungsdatum und Plattform, eingeordnet unter dem Entwickler. Liest CITATION.cff und nimmt den DOI, wenn es einen gibt.</p><p lang="es">Versión, fecha de publicación y plataforma, bajo el nombre del desarrollador. Lee CITATION.cff y usa el DOI cuando existe.</p><div class="ex">§14.169, §14.157</div></div>
-    <div><h3><span lang="en">AI as a tool or a source</span><span lang="de">KI als Werkzeug oder Quelle</span><span lang="es">La IA como herramienta o como fuente</span></h3><p lang="en">Quoting a chatbot? Cited in the note with version and date. Used it as a tool? Cited as software, with a disclosure sentence offered.</p><p lang="de">Chatbot zitiert? Beleg in der Fußnote mit Version und Datum. Als Werkzeug genutzt? Beleg als Software, mit einem Vorschlag für den Offenlegungssatz.</p><p lang="es">¿Citas a un chatbot? Va en la nota, con versión y fecha. ¿La usaste como herramienta? Se cita como software, con una frase de declaración propuesta.</p><div class="ex">§14.112</div></div>
-    <div><h3><span lang="en">Social media, YouTube, Wikipedia</span><span lang="de">Social Media, YouTube, Wikipedia</span><span lang="es">Redes sociales, YouTube, Wikipedia</span></h3><p lang="en">Post text up to 280 characters with emojis kept, "Twitter (now X)", video durations, and dated wiki revisions.</p><p lang="de">Posttext bis 280 Zeichen samt Emojis, „Twitter (now X)“, Videolängen und datierte Wiki-Versionen.</p><p lang="es">Texto de la publicación hasta 280 caracteres con emojis, «Twitter (now X)», duración de vídeos y revisiones de wiki con fecha.</p><div class="ex">§14.106, §14.167, §14.131</div></div>
+    <div><h3><span lang="en">In the official directory</span><span lang="de">Im offiziellen Verzeichnis</span><span lang="es">En el directorio oficial</span></h3><p lang="en">Find Chicago-ish in the plugin directory of Claude Code, Cowork and the Claude apps. Updates arrive on their own.</p><p lang="de">Chicago-ish steht im Plugin-Verzeichnis von Claude Code, Cowork und den Claude-Apps. Updates kommen von selbst.</p><p lang="es">Chicago-ish está en el directorio de plugins de Claude Code, Cowork y las apps de Claude. Las actualizaciones llegan solas.</p><div class="ex">/plugin install chicago-ish@claude-plugins-official</div></div>
+    <div><h3><span lang="en">Our own words, invented examples</span><span lang="de">Eigene Worte, erfundene Beispiele</span><span lang="es">Palabras propias, ejemplos inventados</span></h3><p lang="en">The plugin contains no text from the manual. Rules are summarized in our own words with paragraph references, and every sample citation uses invented people, works and publishers.</p><p lang="de">Das Plugin enthält keinen Text aus dem Handbuch. Die Regeln sind in eigenen Worten mit Paragrafenverweisen zusammengefasst, und jedes Beispielzitat nutzt erfundene Personen, Werke und Verlage.</p><p lang="es">El plugin no contiene texto del manual. Las reglas se resumen con nuestras propias palabras y referencias a los párrafos, y cada cita de ejemplo usa personas, obras y editoriales inventadas.</p><div class="ex">Lindqvist, Marta. <i>The Lantern Years</i>. Harrow &amp; Lane, 2019.</div></div>
+    <div><h3><span lang="en">The rulebook as PDF</span><span lang="de">Das Regelwerk als PDF</span><span lang="es">El reglamento en PDF</span></h3><p lang="en">Every rule the plugin follows, written out in numbered paragraphs, in English and German. Free to download.</p><p lang="de">Alle Regeln, nach denen das Plugin arbeitet, ausformuliert in nummerierten Paragrafen, auf Deutsch und Englisch. Kostenlos zum Herunterladen.</p><p lang="es">Todas las reglas que sigue el plugin, redactadas en párrafos numerados, en inglés y alemán. Descarga gratuita.</p><div class="ex"><a href="#rulebook"><span lang="en">To the download</span><span lang="de">Zum Download</span><span lang="es">Ir a la descarga</span></a></div></div>
+    <div><h3><span lang="en">Since 1.2: art, software, AI, social</span><span lang="de">Seit 1.2: Kunst, Software, KI, Social Media</span><span lang="es">Desde la 1.2: arte, software, IA, redes</span></h3><p lang="en">Artworks and photographs, software and GitHub repos, AI as a tool or a source, social media posts, online videos and dated wiki revisions.</p><p lang="de">Kunstwerke und Fotografien, Software und GitHub-Repos, KI als Werkzeug oder Quelle, Social-Media-Posts, Online-Videos und datierte Wiki-Versionen.</p><p lang="es">Obras de arte y fotografías, software y repositorios de GitHub, la IA como herramienta o fuente, publicaciones en redes, vídeos en línea y revisiones de wiki con fecha.</p><div class="ex">§14.106, §14.112, §14.133, §14.169</div></div>
   </div>
 </div></section>
 
@@ -192,8 +199,8 @@ footer .grid2 p{margin-bottom:8px}
 <section class="band" id="checked"><div class="wrap grid2">
   <div>
     <h2><span lang="en">Checked against the printed 18th edition</span><span lang="de">Geprüft an der gedruckten 18. Auflage</span><span lang="es">Comprobado con la 18.ª edición impresa</span></h2>
-    <p lang="en">The official quick guide for the 18th edition sits behind a login, so the core rules were checked against the printed manual, paragraph by paragraph. Where the manual has no example, the skill says the form is derived.</p>
-    <p lang="de">Der offizielle Quick Guide zur 18. Auflage liegt hinter einem Login, deshalb wurden die Kernregeln Paragraf für Paragraf am gedruckten Handbuch geprüft. Wo das Handbuch kein Beispiel hat, kennzeichnet der Skill die Form als abgeleitet.</p><p lang="es">La guía rápida oficial de la 18.ª edición requiere inicio de sesión, así que las reglas principales se comprobaron párrafo por párrafo con el manual impreso. Cuando el manual no da ejemplo, el skill indica que la forma es derivada.</p>
+    <p lang="en">The official quick guide for the 18th edition sits behind a login, so the core rules were checked against the printed manual, paragraph by paragraph. Where the manual has no example, the skill says the form is derived. The manual’s wording and examples are not reproduced anywhere in the plugin; for authoritative guidance, consult the manual itself.</p>
+    <p lang="de">Der offizielle Quick Guide zur 18. Auflage liegt hinter einem Login, deshalb wurden die Kernregeln Paragraf für Paragraf am gedruckten Handbuch geprüft. Wo das Handbuch kein Beispiel hat, kennzeichnet der Skill die Form als abgeleitet. Wortlaut und Beispiele des Handbuchs werden im Plugin nirgends wiedergegeben; maßgeblich ist das Handbuch selbst.</p><p lang="es">La guía rápida oficial de la 18.ª edición requiere inicio de sesión, así que las reglas principales se comprobaron párrafo por párrafo con el manual impreso. Cuando el manual no da ejemplo, el skill indica que la forma es derivada. El plugin no reproduce en ningún lugar el texto ni los ejemplos del manual; la referencia autorizada es el propio manual.</p>
     <p><a href="https://github.com/capitalpast/chicago-ish#checked-against-the-18th-edition"><span lang="en">Full table on GitHub</span><span lang="de">Vollständige Tabelle auf GitHub</span><span lang="es">Tabla completa en GitHub</span></a></p>
   </div>
   <div class="scroll"><table>
@@ -203,29 +210,45 @@ footer .grid2 p{margin-bottom:8px}
 </div></section>
 
 <section class="band" id="install" style="border-top:1px solid var(--rule)"><div class="wrap">
-  <h2>Install</h2>
+  <h2><span lang="en">Install</span><span lang="de">Installieren</span><span lang="es">Instalar</span></h2>
+  <p class="meta"><span lang="en">Chicago-ish is listed in the official Claude plugin directory. Pick it there, or install it with one command.</span><span lang="de">Chicago-ish ist im offiziellen Claude-Plugin-Verzeichnis gelistet. Wähle es dort aus oder installiere es mit einem Befehl.</span><span lang="es">Chicago-ish figura en el directorio oficial de plugins de Claude. Elígelo allí o instálalo con un solo comando.</span></p>
   <div class="inst" style="margin-top:20px">
     <div class="card">
       <div class="row"><h3>Claude Code</h3></div>
+      <pre>/plugin install chicago-ish@claude-plugins-official</pre>
+      <button class="btn s" data-copy="/plugin install chicago-ish@claude-plugins-official">Copy</button>
+      <p class="note" lang="en">Or run <code>/plugin</code>, open <b>Discover</b> and search for Chicago-ish. In the desktop app's Code tab: <b>+</b>, then <b>Add plugins</b>. Then use <code>/chicago-ish:cite</code>, or just ask Claude to cite something. Updates arrive automatically.</p>
+      <p class="note" lang="de">Oder <code>/plugin</code> aufrufen, <b>Discover</b> öffnen und nach Chicago-ish suchen. Im Code-Tab der Desktop-App: <b>+</b>, dann <b>Add plugins</b>. Danach <code>/chicago-ish:cite</code> aufrufen oder Claude einfach bitten, etwas zu zitieren. Updates kommen automatisch.</p><p class="note" lang="es">O ejecuta <code>/plugin</code>, abre <b>Discover</b> y busca Chicago-ish. En la pestaña Code de la app de escritorio: <b>+</b> y luego <b>Add plugins</b>. Después usa <code>/chicago-ish:cite</code>, o simplemente pide a Claude que cite algo. Las actualizaciones llegan solas.</p>
+    </div>
+    <div class="card">
+      <div class="row"><h3><span lang="en">Claude apps and Cowork</span><span lang="de">Claude-Apps und Cowork</span><span lang="es">Apps de Claude y Cowork</span></h3></div>
+      <p lang="en">In Claude on the web, desktop or Cowork, open <b>Customize</b>, then <b>Plugins</b>, search the directory for Chicago-ish and add it. It is then available in your chats and Cowork sessions.</p>
+      <p lang="de">In Claude im Browser, in der Desktop-App oder in Cowork <b>Customize</b> und dann <b>Plugins</b> öffnen, im Verzeichnis nach Chicago-ish suchen und hinzufügen. Danach steht es in deinen Chats und Cowork-Sitzungen bereit.</p><p lang="es">En Claude en la web, en la app de escritorio o en Cowork, abre <b>Customize</b> y luego <b>Plugins</b>, busca Chicago-ish en el directorio y añádelo. Después estará disponible en tus chats y sesiones de Cowork.</p>
+      <a class="btn g" href="https://claude.ai/customize/plugins"><span lang="en">Open plugin settings</span><span lang="de">Plugin-Einstellungen öffnen</span><span lang="es">Abrir ajustes de plugins</span></a>
+    </div>
+    <div class="card">
+      <div class="row"><h3><span lang="en">Without the directory</span><span lang="de">Ohne Verzeichnis</span><span lang="es">Sin el directorio</span></h3></div>
       <pre>/plugin marketplace add capitalpast/chicago-ish
 /plugin install chicago-ish@chicago-ish</pre>
       <button class="btn s" data-copy="/plugin marketplace add capitalpast/chicago-ish&#10;/plugin install chicago-ish@chicago-ish">Copy</button>
-      <p class="note" lang="en">Then use <code>/chicago-ish:cite</code>, or just ask Claude to cite something.</p>
-      <p class="note" lang="de">Danach <code>/chicago-ish:cite</code> aufrufen oder Claude einfach bitten, etwas zu zitieren.</p><p class="note" lang="es">Después usa <code>/chicago-ish:cite</code>, o simplemente pide a Claude que cite algo.</p>
-    </div>
-    <div class="card">
-      <div class="row"><h3><span lang="en">claude.ai and desktop</span><span lang="de">claude.ai und Desktop</span><span lang="es">claude.ai y escritorio</span></h3></div>
-      <p lang="en">Download the repository, zip the folder <code>skills/cite/</code> and upload it under Settings, Skills.</p>
-      <p lang="de">Repository herunterladen, den Ordner <code>skills/cite/</code> zippen und unter Einstellungen, Skills hochladen.</p><p lang="es">Descarga el repositorio, comprime la carpeta <code>skills/cite/</code> en un ZIP y súbela en Configuración, Skills.</p>
+      <p class="note" lang="en">The repository is its own marketplace. Or download it and upload the folder <code>skills/cite/</code> as a skill. The skill has no code, hooks or servers and sends nothing anywhere by itself.</p>
+      <p class="note" lang="de">Das Repository ist sein eigener Marktplatz. Oder herunterladen und den Ordner <code>skills/cite/</code> als Skill hochladen. Der Skill enthält keinen Code, keine Hooks und keine Server und sendet von sich aus nichts.</p><p class="note" lang="es">El repositorio es su propio marketplace. O descárgalo y sube la carpeta <code>skills/cite/</code> como skill. El skill no contiene código, hooks ni servidores y no envía nada por sí mismo.</p>
       <a class="btn g" href="https://github.com/capitalpast/chicago-ish/archive/refs/heads/main.zip"><span lang="en">Download ZIP</span><span lang="de">ZIP herunterladen</span><span lang="es">Descargar ZIP</span></a>
     </div>
-    <div class="card">
-      <div class="row"><h3><span lang="en">Updates</span><span lang="de">Updates</span><span lang="es">Actualizaciones</span></h3></div>
-      <pre>/plugin marketplace update chicago-ish</pre>
-      <button class="btn s" data-copy="/plugin marketplace update chicago-ish">Copy</button>
-      <p class="note" lang="en">The skill has no code, hooks or servers and sends nothing anywhere by itself.</p>
-      <p class="note" lang="de">Der Skill enthält keinen Code, keine Hooks und keine Server und sendet von sich aus nichts.</p><p class="note" lang="es">El skill no contiene código, hooks ni servidores y no envía nada por sí mismo.</p>
-    </div>
+  </div>
+</div></section>
+
+<section class="band" id="rulebook" style="background:var(--tint)"><div class="wrap grid2">
+  <div>
+    <h2><span lang="en">The rulebook</span><span lang="de">Das Regelwerk</span><span lang="es">El reglamento</span></h2>
+    <p lang="en">Everything the plugin does, written out as a rulebook in numbered paragraphs: the two systems, names and titles, every source type from books to AI output, and common deviations in university style sheets. Version 1.1, about 25 pages.</p>
+    <p lang="de">Alles, was das Plugin tut, ausformuliert als Regelwerk in nummerierten Paragrafen: die beiden Systeme, Namen und Titel, alle Quellentypen vom Buch bis zur KI-Ausgabe und die häufigsten Abweichungen in Vorgaben von Hochschulen. Version 1.1, rund 25 Seiten.</p><p lang="es">Todo lo que hace el plugin, redactado como reglamento en párrafos numerados: los dos sistemas, nombres y títulos, todos los tipos de fuente desde el libro hasta la salida de IA, y las desviaciones habituales en las normas universitarias. Versión 1.1, unas 25 páginas (en inglés y alemán).</p>
+    <p class="note" lang="en">Written in our own words with our own structure. It does not reproduce the manual, and all examples are invented.</p>
+    <p class="note" lang="de">In eigenen Worten und eigener Gliederung verfasst. Es gibt das Handbuch nicht wieder, und alle Beispiele sind erfunden.</p><p class="note" lang="es">Redactado con nuestras propias palabras y estructura. No reproduce el manual y todos los ejemplos son inventados.</p>
+  </div>
+  <div class="dl">
+    <a class="btn p" href="rulebook/chicago-ish-rulebook-1.1-en.pdf" download>Rulebook 1.1 · English · PDF</a>
+    <a class="btn p" href="rulebook/chicago-ish-regelwerk-1.1.pdf" download>Regelwerk 1.1 · Deutsch · PDF</a>
   </div>
 </div></section>
 
@@ -249,8 +272,8 @@ footer .grid2 p{margin-bottom:8px}
     <p lang="de">Datenschutz: Der Skill verarbeitet nur die Quellen, die du Claude gibst, speichert nichts, und der Autor erhält nichts. <a href="https://github.com/capitalpast/chicago-ish#privacy">Details</a></p><p lang="es">Privacidad: el skill procesa solo las fuentes que le das a Claude, no guarda nada y su autor no recibe nada. <a href="https://github.com/capitalpast/chicago-ish#privacy">Detalles</a></p>
   </div>
   <div>
-    <p lang="en">Independent project, not affiliated with, endorsed by or sponsored by the University of Chicago Press or <i>The Chicago Manual of Style</i>. Generated citations can contain errors; check them against the source and your institution's requirements.</p>
-    <p lang="de">Unabhängiges Projekt, nicht verbunden mit, unterstützt oder gesponsert von der University of Chicago Press oder dem <i>Chicago Manual of Style</i>. Erzeugte Zitate können Fehler enthalten; prüfe sie an der Quelle und an den Vorgaben deiner Einrichtung.</p><p lang="es">Proyecto independiente, sin vínculo, respaldo ni patrocinio de la University of Chicago Press ni de <i>The Chicago Manual of Style</i>. Las citas generadas pueden contener errores; compruébalas con la fuente y con los requisitos de tu institución.</p>
+    <p lang="en">Independent project, not affiliated with, endorsed by or sponsored by the University of Chicago Press or <i>The Chicago Manual of Style</i>. “The Chicago Manual of Style” and “Chicago” are used only to name the citation style the plugin follows. Neither the plugin nor this page contains text from the manual: the rules are summarized in our own words, and all example citations are invented (persons, works, publishers, DOIs and web addresses). Generated citations can contain errors; check them against the source and your institution's requirements.</p>
+    <p lang="de">Unabhängiges Projekt, nicht verbunden mit, unterstützt oder gesponsert von der University of Chicago Press oder dem <i>Chicago Manual of Style</i>. „The Chicago Manual of Style“ und „Chicago“ dienen nur zur Bezeichnung des Zitierstils, dem das Plugin folgt. Weder das Plugin noch diese Seite enthalten Text aus dem Handbuch: Die Regeln sind in eigenen Worten zusammengefasst, und alle Beispielzitate sind erfunden (Personen, Werke, Verlage, DOIs und Webadressen). Erzeugte Zitate können Fehler enthalten; prüfe sie an der Quelle und an den Vorgaben deiner Einrichtung.</p><p lang="es">Proyecto independiente, sin vínculo, respaldo ni patrocinio de la University of Chicago Press ni de <i>The Chicago Manual of Style</i>. «The Chicago Manual of Style» y «Chicago» se usan solo para nombrar el estilo de cita que sigue el plugin. Ni el plugin ni esta página contienen texto del manual: las reglas se resumen con nuestras propias palabras y todas las citas de ejemplo son inventadas (personas, obras, editoriales, DOI y direcciones web). Las citas generadas pueden contener errores; compruébalas con la fuente y con los requisitos de tu institución.</p>
   </div>
 </div></footer>
 <div class="toast" id="toast" role="status"></div>
@@ -261,41 +284,41 @@ const D='<span class="der">derived</span>';
 const pdf='<svg width="22" height="26" viewBox="0 0 22 26"><path d="M2 1h12l6 6v18H2z" fill="#F2F0EB" stroke="#782A39" stroke-width="1.5"/><path d="M14 1v6h6" fill="none" stroke="#782A39" stroke-width="1.5"/><rect x="4" y="15" width="14" height="6" rx="1" fill="#782A39"/></svg>';
 const img='<svg width="26" height="22" viewBox="0 0 26 22"><rect x="1" y="1" width="24" height="20" rx="2" fill="#F2F0EB" stroke="#782A39" stroke-width="1.5"/><circle cx="8" cy="7" r="2.5" fill="#782A39"/><path d="M2 19l7-7 5 5 4-3 7 6z" fill="#782A39"/></svg>';
 const S=[
- {id:'journal',en:'Journal article',de:'Zeitschriftenartikel',es:'Artículo de revista',inEs:'Cítalo, página 170.',hEs:'Sin lugar de publicación, y la bibliografía da el rango completo de páginas del artículo.',
-  inEn:'Cite this, page 170.',inDe:'Zitiere das, Seite 170.',att:[pdf,'Satterfield – Livy and the Pax Deum.pdf'],
-  body:['Livy treats the <i>pax deum</i> as a relationship the Romans had to keep in repair.',1],
-  forms:[['Note','Susan Satterfield, “Livy and the Pax Deum,” <i>Classical Philology</i> 111, no. 2 (2016): 170.'],['Short note','Satterfield, “Livy,” 172–73.'],['Bibliography','Satterfield, Susan. “Livy and the Pax Deum.” <i>Classical Philology</i> 111, no. 2 (2016): 165–76.',1],['In text','(Satterfield 2016, 170)'],['Reference list','Satterfield, Susan. 2016. “Livy and the Pax Deum.” <i>Classical Philology</i> 111 (2): 165–76.',1]],
-  hEn:'No place of publication, and the bibliography keeps the full page range of the article.',hDe:'Kein Verlagsort, und die Bibliografie nennt den vollen Seitenumfang des Artikels.'},
- {id:'art',en:'Artwork',de:'Kunstwerk',es:'Obra de arte',inEs:'Foto de la cartela del MoMA.',hEs:'Título en cursiva; técnica, dimensiones, museo y número de objeto salen de la cartela.',
-  inEn:'Photo of the museum label at MoMA.',inDe:'Foto vom Museumsschild im MoMA.',att:[img,'IMG_2041.jpg'],
-  body:['Dalí’s melting watches have become shorthand for the elasticity of time.',2],
-  forms:[['Note','Salvador Dalí, <i>The Persistence of Memory</i>, 1931, oil on canvas, 9½ × 13 in. (24.1 × 33 cm), Museum of Modern Art, New York, object no. 162.1934, https://www.moma.org/collection/works/79018.'],['Short note','Dalí, <i>Persistence of Memory</i>.'],['Bibliography','Dalí, Salvador. <i>The Persistence of Memory</i>. 1931. Oil on canvas, 9½ × 13 in. (24.1 × 33 cm). Museum of Modern Art, New York.',1],['In text','(Dalí 1931)'+D],['Reference list','Dalí, Salvador. 1931. <i>The Persistence of Memory</i>. Oil on canvas, 9½ × 13 in. (24.1 × 33 cm). Museum of Modern Art, New York.'+D,1]],
-  hEn:'Title in italics; medium, dimensions, museum and object number come from the label.',hDe:'Titel kursiv; Technik, Maße, Museum und Objektnummer stammen vom Schild.'},
- {id:'repo',en:'GitHub repo',de:'GitHub-Repo',es:'Repositorio GitHub',inEs:'Cita la versión de scikit-learn que usé.',hEs:'Los nombres de programas van en redonda. El skill también revisa CITATION.cff por si hay una cita preferida.',
-  inEn:'Cite the scikit-learn release I used.',inDe:'Zitiere die scikit-learn-Version, die ich benutzt habe.',att:null,link:'https://github.com/scikit-learn/scikit-learn',
-  body:['All models were fitted with scikit-learn.',3],
-  forms:[['Note','Scikit-learn, v. 1.9.1, scikit-learn developers, released September 10, 2026, GitHub, https://github.com/scikit-learn/scikit-learn.'],['Bibliography','Scikit-learn Developers. Scikit-learn. V. 1.9.1. Released September 10, 2026. GitHub. https://github.com/scikit-learn/scikit-learn.',1],['In text','(Scikit-learn Developers 2026)'+D],['Reference list','Scikit-learn Developers. 2026. Scikit-learn. V. 1.9.1. Released September 10. GitHub. https://github.com/scikit-learn/scikit-learn.'+D,1]],
-  hEn:'Program names stay roman. The skill also checks CITATION.cff for a preferred citation.',hDe:'Programmnamen bleiben recte. Der Skill prüft außerdem CITATION.cff auf eine bevorzugte Zitierweise.'},
- {id:'ai',en:'AI output',de:'KI-Ausgabe',es:'Texto de IA',inEs:'Cité esta respuesta de ChatGPT, ligeramente editada.',hEs:'Sin enlace público no hay entrada de bibliografía: la IA nunca es autora en sentido bibliográfico.',
-  inEn:'I quoted this ChatGPT answer, lightly edited.',inDe:'Ich habe diese ChatGPT-Antwort leicht bearbeitet zitiert.',att:null,link:'Prompt: “Explain how to make pizza dough from common household ingredients” · December 9, 2023',
-  body:['The dough needs only flour, water, yeast and salt.',4],
-  forms:[['Note','Response to “Explain how to make pizza dough from common household ingredients,” ChatGPT-3.5, OpenAI, December 9, 2023, edited for style and accuracy.'],['Short note','ChatGPT-3.5, response, December 9, 2023.'+D],['In text','(ChatGPT-3.5, December 9, 2023)'+D],['Disclosure','The following recipe for pizza dough was generated on December 9, 2023, by ChatGPT-3.5.']],
-  hEn:'No bibliography entry without a public link: AI is never an author in the bibliographic sense.',hDe:'Ohne öffentlichen Link kein Bibliografieeintrag: KI ist nie Autor im bibliografischen Sinn.'},
- {id:'social',en:'Social post',de:'Social-Media-Post',es:'Redes sociales',inEs:'Captura de una publicación de Facebook.',hEs:'El texto de la publicación como título, hasta 280 caracteres, con ortografía original y emojis.',
-  inEn:'Screenshot of a Facebook post.',inDe:'Screenshot eines Facebook-Posts.',att:[img,'Screenshot 2015-04-17.png'],
-  body:['Chicago endorsed singular <i>they</i> long before most style guides.',5],
-  forms:[['Note','Chicago Manual of Style (@ChicagoManual), “Is the world ready for singular they? We thought so back in 1993,” Facebook, April 17, 2015, https://www.facebook.com/ChicagoManual/posts/10152906193679151.'],['In text','(Chicago Manual of Style 2015)'],['Reference list','Chicago Manual of Style (@ChicagoManual). 2015. “Is the world ready for singular they? We thought so back in 1993.” Facebook, April 17. https://www.facebook.com/ChicagoManual/posts/10152906193679151.',1]],
-  hEn:'Post text as title, up to 280 characters, original spelling and emojis kept.',hDe:'Posttext als Titel, bis 280 Zeichen, Originalschreibung und Emojis bleiben erhalten.'},
- {id:'video',en:'YouTube video',de:'YouTube-Video',es:'Vídeo de YouTube',inEs:'Cita esta conferencia.',hEs:'Primero quien habla; el canal sigue como «posted … by».',
-  inEn:'Cite this lecture.',inDe:'Zitiere diesen Vortrag.',att:null,link:'https://youtu.be/hfq7AnCFSbg',
-  body:['Oliver traces conspiracy belief to intuition rather than ignorance.',6],
-  forms:[['Note','Eric Oliver, “Why So Many Americans Believe in So Many ‘Crazy’ Things,” moderated by Andrew McCall, virtual lecture, February 23, 2022, posted March 21, 2022, by University of Chicago, YouTube, https://youtu.be/hfq7AnCFSbg.']],
-  hEn:'The speaker comes first, the channel follows as “posted … by”.',hDe:'Zuerst die Person, die spricht; der Kanal folgt als „posted … by“.'},
- {id:'wiki',en:'Wikipedia',de:'Wikipedia',es:'Wikipedia',inEs:'Cita el artículo tal como lo vi.',hEs:'Las obras de referencia conocidas van solo en notas. En la 18.ª edición ya no se usa «s.v.».',
-  inEn:'Cite this article as I saw it.',inDe:'Zitiere den Artikel in der Fassung, die ich gesehen habe.',att:null,link:'https://en.wikipedia.org/wiki/Stevie_Nicks',
-  body:['Her solo career began in 1981.',7],
-  forms:[['Note','Wikipedia, “Stevie Nicks,” last modified September 9, 2022, 23:42 (UTC), https://en.wikipedia.org/wiki/Stevie_Nicks.']],
-  hEn:'Well-known reference works go in notes only. No more “s.v.” in the 18th edition.',hDe:'Bekannte Nachschlagewerke nur in Fußnoten. Kein „s.v.“ mehr in der 18. Auflage.'}
+ {id:'journal',en:'Journal article',de:'Zeitschriftenartikel',es:'Artículo de revista',
+  inEn:'Cite this, page 207.',inDe:'Zitiere das, Seite 207.',inEs:'Cítalo, página 207.',att:[pdf,'Ehrenberg – Why Salt Money Mattered.pdf'],
+  body:['Coastal merchants extended credit in salt long before banks reached the harbor towns.',1],
+  forms:[['Note','Jonas Ehrenberg, “Why ‘Salt Money’ Mattered: Coastal Credit in the 1820s,” <i>Journal of Coastal Histories</i> 24, no. 3 (2020): 207.'],['Short note','Ehrenberg, “Salt Money,” 211–12.'],['Bibliography','Ehrenberg, Jonas. “Why ‘Salt Money’ Mattered: Coastal Credit in the 1820s.” <i>Journal of Coastal Histories</i> 24, no. 3 (2020): 201–19.',1],['In text','(Ehrenberg 2020, 207)'],['Reference list','Ehrenberg, Jonas. 2020. “Why ‘Salt Money’ Mattered: Coastal Credit in the 1820s.” <i>Journal of Coastal Histories</i> 24 (3): 201–19.',1]],
+  hEn:'No place of publication, and the bibliography keeps the full page range of the article.',hDe:'Kein Verlagsort, und die Bibliografie nennt den vollen Seitenumfang des Artikels.',hEs:'Sin lugar de publicación, y la bibliografía da el rango completo de páginas del artículo.'},
+ {id:'art',en:'Artwork',de:'Kunstwerk',es:'Obra de arte',
+  inEn:'Photo of the museum label.',inDe:'Foto vom Museumsschild.',inEs:'Foto de la cartela del museo.',att:[img,'IMG_2041.jpg'],
+  body:['Marquardt painted the harbor in the last minutes of daylight.',2],
+  forms:[['Note','Ilse Marquardt, <i>Harbor at Dusk</i>, 1927, oil on canvas, 61 × 80 cm, Northfield Museum of Art, Northfield, inv. no. 1958.44, https://collection.example.org/1958.44.'],['Short note','Marquardt, <i>Harbor at Dusk</i>.'],['Bibliography','Marquardt, Ilse. <i>Harbor at Dusk</i>. 1927. Oil on canvas, 61 × 80 cm. Northfield Museum of Art, Northfield.',1],['In text','(Marquardt 1927)'+D],['Reference list','Marquardt, Ilse. 1927. <i>Harbor at Dusk</i>. Oil on canvas, 61 × 80 cm. Northfield Museum of Art, Northfield.'+D,1]],
+  hEn:'Title in italics; medium, dimensions, museum and inventory number come from the label.',hDe:'Titel kursiv; Technik, Maße, Museum und Inventarnummer stammen vom Schild.',hEs:'Título en cursiva; técnica, dimensiones, museo y número de inventario salen de la cartela.'},
+ {id:'repo',en:'GitHub repo',de:'GitHub-Repo',es:'Repositorio GitHub',
+  inEn:'Cite the Tidekit release I used.',inDe:'Zitiere die Tidekit-Version, die ich benutzt habe.',inEs:'Cita la versión de Tidekit que usé.',att:null,link:'https://github.com/example/tidekit',
+  body:['All tide series were cleaned with Tidekit.',3],
+  forms:[['Note','Tidekit, v. 2.3.0, Tidekit developers, released September 1, 2026, GitHub, https://github.com/example/tidekit.'+D],['Bibliography','Tidekit Developers. Tidekit. V. 2.3.0. Released September 1, 2026. GitHub. https://github.com/example/tidekit.'+D,1],['In text','(Tidekit Developers 2026)'+D],['Reference list','Tidekit Developers. 2026. Tidekit. V. 2.3.0. Released September 1. GitHub. https://github.com/example/tidekit.'+D,1]],
+  hEn:'Program names stay roman. The skill also checks CITATION.cff for a preferred citation.',hDe:'Programmnamen bleiben recte. Der Skill prüft außerdem CITATION.cff auf eine bevorzugte Zitierweise.',hEs:'Los nombres de programas van en redonda. El skill también revisa CITATION.cff por si hay una cita preferida.'},
+ {id:'ai',en:'AI output',de:'KI-Ausgabe',es:'Texto de IA',
+  inEn:'I quoted this ChatGPT answer, lightly edited.',inDe:'Ich habe diese ChatGPT-Antwort leicht bearbeitet zitiert.',inEs:'Cité esta respuesta de ChatGPT, ligeramente editada.',att:null,link:'Prompt: “Summarize the history of fog signals in three sentences” · February 17, 2026',
+  body:['Within a century, fog signals moved from bells to cannon to steam sirens.',4],
+  forms:[['Note','Response to “Summarize the history of fog signals in three sentences,” ChatGPT-4o, OpenAI, February 17, 2026, edited for style and accuracy.'],['Short note','ChatGPT-4o, response, February 17, 2026.'+D],['In text','(ChatGPT-4o, February 17, 2026)'+D],['Disclosure','The following summary of the history of fog signals was generated on February 17, 2026, by ChatGPT-4o.']],
+  hEn:'No bibliography entry without a public link: AI is never an author in the bibliographic sense.',hDe:'Ohne öffentlichen Link kein Bibliografieeintrag: KI ist nie Autor im bibliografischen Sinn.',hEs:'Sin enlace público no hay entrada de bibliografía: la IA nunca es autora en sentido bibliográfico.'},
+ {id:'social',en:'Social post',de:'Social-Media-Post',es:'Redes sociales',
+  inEn:'Screenshot of a post on X.',inDe:'Screenshot eines Posts auf X.',inEs:'Captura de una publicación en X.',att:[img,'Screenshot 2022-09-30.png'],
+  body:['The museum lit its restored lens again after six decades.',5],
+  forms:[['Note','Harbor Light Museum (@harborlightmuseum), “🌊 Our restored 1898 lens is lit again tonight—first time in 60 years! 💡 Come see it before the season ends,” Twitter (now X), September 30, 2022, https://x.example.org/harborlightmuseum/1.'],['In text','(Harbor Light Museum 2022)'],['Reference list','Harbor Light Museum (@harborlightmuseum). 2022. “🌊 Our restored 1898 lens is lit again tonight—first time in 60 years! 💡 Come see it before the season ends.” Twitter (now X), September 30. https://x.example.org/harborlightmuseum/1.',1]],
+  hEn:'Post text as title, up to 280 characters, original spelling and emojis kept.',hDe:'Posttext als Titel, bis 280 Zeichen, Originalschreibung und Emojis bleiben erhalten.',hEs:'El texto de la publicación como título, hasta 280 caracteres, con ortografía original y emojis.'},
+ {id:'video',en:'YouTube video',de:'YouTube-Video',es:'Vídeo de YouTube',
+  inEn:'Cite this lecture.',inDe:'Zitiere diesen Vortrag.',inEs:'Cita esta conferencia.',att:null,link:'https://video.example.org/fresnel-lens',
+  body:['Halvorsen shows how a ring of prisms bends scattered light into a single beam.',6],
+  forms:[['Note','Teodor Halvorsen, “How a Fresnel Lens Works,” moderated by Ines Marr, lecture, Harbor Light Museum, January 15, 2024, posted February 2, 2024, by Harbor Light Museum, YouTube, 12 min., 40 sec., https://video.example.org/fresnel-lens.']],
+  hEn:'The speaker comes first, the channel follows as “posted … by”.',hDe:'Zuerst die Person, die spricht; der Kanal folgt als „posted … by“.',hEs:'Primero quien habla; el canal sigue como «posted … by».'},
+ {id:'wiki',en:'Wikipedia',de:'Wikipedia',es:'Wikipedia',
+  inEn:'Cite this article as I saw it.',inDe:'Zitiere den Artikel in der Fassung, die ich gesehen habe.',inEs:'Cita el artículo tal como lo vi.',att:null,link:'https://en.wikipedia.org/wiki/Fresnel_lens',
+  body:['Stepped lenses made lighthouse optics far lighter and thinner.',7],
+  forms:[['Note','Wikipedia, “Fresnel lens,” last modified May 14, 2026, 08:17 (UTC), https://en.wikipedia.org/wiki/Fresnel_lens.']],
+  hEn:'Well-known reference works go in notes only. No more “s.v.” in the 18th edition.',hDe:'Bekannte Nachschlagewerke nur in Fußnoten. Kein „s.v.“ mehr in der 18. Auflage.',hEs:'Las obras de referencia conocidas van solo en notas. En la 18.ª edición ya no se usa «s.v.».'}
 ];
 const IDX=[['Books, chapters, translations, ebooks','§14.2–14.70'],['Journal articles','§14.68–14.80'],['Newspapers and magazines','§14.81–14.96'],['Reviews and interviews','§14.97–14.102'],['Theses and dissertations','§14.113'],['Web pages and blogs','§14.103–14.104'],['Social media and forums','§14.106–14.107'],['Online video and talks','§14.167'],['Personal communications','§14.111'],['AI-generated content','§14.112'],['Encyclopedias and Wikipedia','§14.130–14.131'],['Artworks and photographs','§14.133'],['Software, apps, repositories','§14.169'],['Letters and manuscripts','§14.119–14.128'],['Maps, sound, film','§14.163–14.166'],['Historical newspapers','§14.89'],['Government documents','§14.138'],['Lectures and conference papers','§14.115']];
 const IDXde=['Bücher, Kapitel, Übersetzungen, E-Books','Zeitschriftenartikel','Zeitungen und Magazine','Rezensionen und Interviews','Abschlussarbeiten und Dissertationen','Webseiten und Blogs','Social Media und Foren','Online-Videos und Vorträge','Persönliche Mitteilungen','KI-generierte Inhalte','Lexika und Wikipedia','Kunstwerke und Fotografien','Software, Apps, Repositories','Briefe und Handschriften','Karten, Ton, Film','Historische Zeitungen','Amtliche Dokumente','Vorträge und Konferenzbeiträge'];
